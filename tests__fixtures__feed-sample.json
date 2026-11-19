@@ -1,0 +1,28 @@
+{
+  "_comment": "SOMENTE PARA TESTES AUTOMATIZADOS. Item 1 reproduz a estrutura real do feed (18/11/2026). Item 2 simula o padrão minúsculo e sem acento informado pelo suporte do Revenda Mais. Nunca é carregado pelo site.",
+  "file_date": "2026-11-18 11:29:05",
+  "vehicles": [
+    {
+      "vehicle_id": 8417400, "date": "18/11/2026", "last_update": "2026-09-09 16:34:04+00",
+      "title": "TOYOTA COROLLA 2.0 ALTIS 16V FLEX 4P AUTOMATICO 2018", "category": "AUTOMÓVEL",
+      "description": "Abs\r\nAirbag\r\nAr Quente\r\nDireção Hidráulica\r\nManual Do Proprietário\r\nÚnico Dono\r\nVEICULO COM REVISOES EM DIA, PLACA QIM0B63\r\nOPCIONAIS: AR CONDICIONADO, CAMERA DE RE",
+      "accessories": "Airbag,Apoio de braço,Ar-condicionado,Bancos de Couro,Câmbio Automático,Direção Hidráulica,IPVA PAGO,AirBag Cortina,ABS+EBD",
+      "make": "TOYOTA", "base_model": "COROLLA", "body_type": "sedan", "model": "COROLLA 2.0 ALTIS 16V FLEX 4P AUTOMATICO",
+      "year": 2018, "fabric_year": 2017, "hp": "", "condition": "USADO", "mileage": "132000", "fuel": "FLEX", "gear": "Automático",
+      "plate": "qim0b63", "doors": 4, "color": "BRANCO", "price": "101900.00", "promotion_price": "101900.00",
+      "seller": "EVEREST AUTOMOVEIS", "chassi": "9BRBDWHE0J0000000", "motorization": "2.0", "mvs": "COROLLA 2.0 ALTIS 16V FLEX 4P AUTOMATICO",
+      "url": "", "images": ["https://s3.carro57.com.br/FC/4143/8417400_2_G_08b43dbdb7.jpeg"],
+      "images_large": ["https://s3.carro57.com.br/FC/4143/8417400_2_W_08b43dbdb7.jpeg"], "video": "", "fipe": "002112-1",
+      "pericia": "Aprovado", "destaque": 0, "valor_fipe": "101071.00"
+    },
+    {
+      "vehicle_id": 9000001, "last_update": "2026-11-10 10:00:00+00", "category": "automovel",
+      "description": "unico dono\nrevisoes em dia\ndirecao hidraulica\nar condicionado",
+      "accessories": "ar condicionado,direcao hidraulica,vidros eletricos,camera de re",
+      "make": "volkswagen", "base_model": "t-cross", "body_type": "suv", "model": "t-cross 200 tsi highline automatico",
+      "year": "2022", "fabric_year": "2022", "mileage": "1", "fuel": "flex", "gear": "automatico", "plate": "abc1d23",
+      "doors": 4, "color": "cinza", "price": "129900.00", "promotion_price": "124900.00", "images": [], "destaque": 1
+    },
+    { "vehicle_id": 9000002, "make": "fiat", "model": "", "price": "0" }
+  ]
+}

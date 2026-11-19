@@ -1,0 +1,9 @@
+[build]
+  # 1) recria as pastas a partir dos nomes dos arquivos  2) gera o site
+  command = "node restaurar-pastas.mjs && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Prévia para cliente: bloqueia indexação. Remova (ou use false) no domínio final.
+  SITE_NOINDEX = "true"
