@@ -126,3 +126,14 @@ test('mensagens do WhatsApp', async () => {
   assert.equal(decodeURIComponent(url.split('text=')[1]), 'Olá! Vim pelo site da Everest Automóveis e gostaria de saber mais informações sobre o Toyota Corolla 2.0 Altis 16V Flex 4P Automático, ano 2018.');
   assert.equal(decodeURIComponent(whatsappUrl()!.split('text=')[1]), GENERAL_MESSAGE);
 });
+
+test('fotos: 1440 px para galeria e 640 px para miniaturas, na mesma ordem', () => {
+  const v = parsed.vehicles[0];
+  assert.deepEqual(v.images, ['https://s3.carro57.com.br/FC/4143/8417400_2_W_08b43dbdb7.jpeg']);
+  assert.deepEqual(v.thumbs, ['https://s3.carro57.com.br/FC/4143/8417400_2_G_08b43dbdb7.jpeg']);
+  const cardImg = (v.thumbs[0] ?? v.images[0]);
+  assert.match(cardImg, /_G_/);
+  // sem versão 1440, usa a lista disponível nas duas posições
+  const solo = parseFeed({ vehicles: [{ vehicle_id: 1, make: 'FIAT', model: 'UNO', price: '1000', images: ['https://x.com/a_G_1.jpeg'] }] }).vehicles[0];
+  assert.deepEqual(solo.images, solo.thumbs);
+});

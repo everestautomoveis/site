@@ -145,11 +145,17 @@ export function normalizeVehicle(raw: RawVehicle): Vehicle | RejectedVehicle {
       .filter((l) => !optionKeys.has(compareKey(l))),
   );
 
+  // images_large = versão 1440 px; images = mesma foto em 640 px, na mesma ordem
+  const valid = (u: unknown): u is string => typeof u === 'string' && /^https:\/\//.test(u.trim());
   const large = Array.isArray(raw.images_large) ? raw.images_large : [];
   const normal = Array.isArray(raw.images) ? raw.images : [];
-  const images = (large.length ? large : normal).filter(
-    (u): u is string => typeof u === 'string' && /^https:\/\//.test(u),
-  );
+  const paired = large.length && large.length === normal.length;
+  const pairs = (large.length ? large : normal)
+    .map((u, i) => ({ big: u, small: paired ? normal[i] : u }))
+    .filter((p) => valid(p.big))
+    .map((p) => ({ big: p.big.trim(), small: valid(p.small) ? p.small.trim() : p.big.trim() }));
+  const images = pairs.map((p) => p.big);
+  const thumbs = pairs.map((p) => p.small);
 
   const doors = int(raw.doors);
   const name = `${make} ${model}`.trim();
@@ -181,6 +187,7 @@ export function normalizeVehicle(raw: RawVehicle): Vehicle | RejectedVehicle {
     options,
     notes,
     images,
+    thumbs,
     featured: Number(raw.destaque) === 1,
     inspection: str(raw.pericia) ? formatSentence(str(raw.pericia)) : '',
     updatedAt: str(raw.last_update) || null,
@@ -248,7 +255,7 @@ export function toCard(v: Vehicle, isNew = false): VehicleCardData {
     mileage: v.mileage,
     transmission: v.transmission,
     fuel: v.fuel,
-    image: v.images[0] ?? null,
+    image: v.thumbs[0] ?? v.images[0] ?? null,
     imageCount: v.images.length,
     badge: isNew ? 'Novidade' : v.featured ? 'Destaque' : null,
   };

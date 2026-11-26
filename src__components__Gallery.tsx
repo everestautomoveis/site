@@ -1,22 +1,43 @@
 'use client';
 
-import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { IconChevronLeft, IconChevronRight, IconClose, IconExpand } from './Icons';
 import { NoPhoto } from './VehicleCard';
+import { RemoteImage } from './RemoteImage';
 
-export function Gallery({ images, alt }: { images: string[]; alt: string }) {
+/**
+ * Galeria do veículo.
+ * - Foto principal e tela cheia: versão 1440 px do Revenda Mais.
+ * - Miniaturas: versão 640 px (mesma foto), bem mais leve.
+ * - Foto que não carrega sai da galeria, sem ícone de imagem quebrada.
+ */
+export function Gallery({ images, thumbs = [], alt }: { images: string[]; thumbs?: string[]; alt: string }) {
+  const [failed, setFailed] = useState<Set<string>>(new Set());
+  const list = useMemo(
+    () => images.map((src, i) => ({ src, thumb: thumbs[i] || src })).filter((p) => !failed.has(p.src)),
+    [images, thumbs, failed],
+  );
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const touchX = useRef<number | null>(null);
-  const thumbs = useRef<HTMLDivElement>(null);
-  const total = images.length;
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const total = list.length;
+  const current = Math.min(index, Math.max(total - 1, 0));
 
-  const go = useCallback((d: number) => setIndex((i) => (i + d + total) % total), [total]);
+  const markFailed = useCallback((src: string) => setFailed((f) => new Set(f).add(src)), []);
+  const go = useCallback((d: number) => setIndex((i) => (Math.min(i, total - 1) + d + total) % total), [total]);
 
   useEffect(() => {
-    thumbs.current?.querySelector<HTMLElement>(`[data-i="${index}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
-  }, [index]);
+    thumbsRef.current?.querySelector<HTMLElement>(`[data-i="${current}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+  }, [current]);
+
+  // Pré-carrega a próxima foto para a navegação ficar instantânea
+  useEffect(() => {
+    if (total < 2) return;
+    const next = list[(current + 1) % total];
+    const img = new window.Image();
+    img.src = next.src;
+  }, [current, list, total]);
 
   useEffect(() => {
     if (!zoom) return;
@@ -36,11 +57,12 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
   if (!total) {
     return (
       <div className="gallery-main">
-        <NoPhoto />
+        <NoPhoto label={images.length ? 'Fotos indisponíveis no momento' : 'Fotos em breve'} />
       </div>
     );
   }
 
+  const photo = list[current];
   const swipe = {
     onTouchStart: (e: React.TouchEvent) => (touchX.current = e.touches[0].clientX),
     onTouchEnd: (e: React.TouchEvent) => {
@@ -54,13 +76,14 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
   return (
     <div className="gallery" aria-roledescription="galeria" aria-label={`Fotos de ${alt}`}>
       <div className="gallery-main" {...swipe}>
-        <Image
-          key={images[index]}
-          src={images[index]}
-          alt={`${alt}, foto ${index + 1} de ${total}`}
+        <RemoteImage
+          key={photo.src}
+          src={photo.src}
+          alt={`${alt}, foto ${current + 1} de ${total}`}
           fill
-          priority={index === 0}
+          priority={current === 0}
           sizes="(max-width: 1024px) 100vw, 820px"
+          onFail={() => markFailed(photo.src)}
         />
         {total > 1 ? (
           <>
@@ -76,14 +99,14 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
           <IconExpand /> Ampliar
         </button>
         <span className="gallery-counter" aria-live="polite">
-          {index + 1} / {total}
+          {current + 1} / {total}
         </span>
       </div>
       {total > 1 ? (
-        <div className="gallery-thumbs" ref={thumbs}>
-          {images.map((src, i) => (
-            <button key={src} type="button" data-i={i} aria-current={i === index} aria-label={`Ver foto ${i + 1}`} onClick={() => setIndex(i)}>
-              <Image src={src} alt="" fill sizes="92px" loading="lazy" />
+        <div className="gallery-thumbs" ref={thumbsRef}>
+          {list.map((p, i) => (
+            <button key={p.src} type="button" data-i={i} aria-current={i === current} aria-label={`Ver foto ${i + 1}`} onClick={() => setIndex(i)}>
+              <RemoteImage src={p.thumb} alt="" fill sizes="92px" loading="lazy" onFail={() => markFailed(p.src)} />
             </button>
           ))}
         </div>
@@ -91,7 +114,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
       {zoom ? (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Fotos ampliadas" {...swipe}>
           <div className="lightbox-inner">
-            <Image src={images[index]} alt={`${alt}, foto ${index + 1} de ${total}`} fill sizes="100vw" quality={85} />
+            <RemoteImage key={photo.src} src={photo.src} alt={`${alt}, foto ${current + 1} de ${total}`} fill sizes="100vw" onFail={() => markFailed(photo.src)} />
             <button type="button" className="lightbox-close" onClick={() => setZoom(false)} aria-label="Fechar" autoFocus>
               <IconClose />
             </button>
@@ -105,7 +128,7 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
                 </button>
               </>
             ) : null}
-            <span className="gallery-counter">{index + 1} / {total}</span>
+            <span className="gallery-counter">{current + 1} / {total}</span>
           </div>
         </div>
       ) : null}

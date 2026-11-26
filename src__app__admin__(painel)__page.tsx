@@ -22,7 +22,7 @@ export default async function AdminHome() {
       version: v.version,
       year: v.yearLabel,
       price: v.price,
-      image: v.images[0] ?? null,
+      image: v.thumbs[0] ?? v.images[0] ?? null,
       slug: v.slug,
       hasVideo: byId.has(v.id),
     }))

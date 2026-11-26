@@ -85,7 +85,8 @@ export interface Vehicle {
   engine: string;
   options: string[];
   notes: string[];
-  images: string[];
+  images: string[]; // fotos grandes (1440 px), para galeria e destaque
+  thumbs: string[]; // mesmas fotos em 640 px, mesma ordem, para cards e miniaturas
   featured: boolean; // campo "destaque" marcado no Revenda Mais
   inspection: string; // campo "pericia"
   updatedAt: string | null;

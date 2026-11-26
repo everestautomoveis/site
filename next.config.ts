@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ['@electric-sql/pglite'],
   images: {
+    // As fotos já chegam do Revenda Mais em tamanhos prontos (640 px e 1440 px) e as
+    // imagens locais já estão em WebP. Servir direto evita o otimizador da Vercel,
+    // cuja cota esgotada respondia HTTP 402 e quebrava a galeria.
+    // Para religar a otimização (plano pago), defina IMAGE_OPTIMIZATION=true.
+    unoptimized: process.env.IMAGE_OPTIMIZATION !== 'true',
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       // Fotos do estoque publicadas pelo Revenda Mais

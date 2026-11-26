@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { formatPrice } from '@/lib/format';
+import { RemoteImage } from './RemoteImage';
 
 export interface HeroFeatureItem {
   slug: string;
@@ -35,6 +35,13 @@ export function HeroFeature({ items }: { items: HeroFeatureItem[] }) {
     return () => window.clearInterval(id);
   }, [items.length]);
 
+  // Pré-carrega a foto do próximo destaque para a troca ficar suave
+  useEffect(() => {
+    if (items.length < 2) return;
+    const next = new window.Image();
+    next.src = items[(index + 1) % items.length].image;
+  }, [index, items]);
+
   if (!items.length) return null;
   const v = items[index];
 
@@ -48,19 +55,16 @@ export function HeroFeature({ items }: { items: HeroFeatureItem[] }) {
       onBlur={() => (paused.current = false)}
     >
       <div className="hero-feature-media">
-        {items.map((it, i) => (
-          <Image
-            key={it.slug}
-            src={it.image}
-            alt={i === index ? it.alt : ''}
-            aria-hidden={i !== index}
-            fill
-            priority={i === 0}
-            loading={i === 0 ? undefined : 'lazy'}
-            sizes="(max-width: 1240px) 45vw, 560px"
-            className={`hero-feature-slide${i === index ? ' is-active' : ''}`}
-          />
-        ))}
+        {/* Só a foto atual é carregada; a próxima é pré-carregada em segundo plano */}
+        <RemoteImage
+          key={v.slug}
+          src={v.image}
+          alt={v.alt}
+          fill
+          priority={index === 0}
+          sizes="(max-width: 1240px) 45vw, 560px"
+          className="hero-feature-slide is-active"
+        />
       </div>
       <div className="hero-feature-info" aria-live="polite">
         <div>

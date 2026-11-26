@@ -20,7 +20,7 @@ export default async function VehicleVideoPage({ params }: { params: Promise<{ i
       <div className="adm-vehicle">
         <span className="adm-thumb lg">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {v.images[0] ? <img src={v.images[0]} alt="" /> : null}
+          {v.thumbs[0] ? <img src={v.thumbs[0]} alt="" /> : null}
         </span>
         <div>
           <h1>{v.fullName} {v.yearLabel}</h1>

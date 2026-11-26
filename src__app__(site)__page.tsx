@@ -159,7 +159,7 @@ export default async function HomePage() {
       <LocationSection />
 
       <SocialSection
-        vehicles={withPhotos.slice(0, 4).map((v) => ({ slug: v.slug, image: v.images[0], alt: `${v.fullName} ${v.yearLabel}`.trim() }))}
+        vehicles={withPhotos.slice(0, 4).map((v) => ({ slug: v.slug, image: v.thumbs[0] ?? v.images[0], alt: `${v.fullName} ${v.yearLabel}`.trim() }))}
       />
     </>
   );

@@ -1,15 +1,16 @@
 import Image from 'next/image';
+import { RemoteImage } from './RemoteImage';
 import Link from 'next/link';
 import type { VehicleCardData } from '@/lib/revendamais/types';
 import { formatKm, formatPrice } from '@/lib/format';
 import { IconArrow, IconCalendar, IconCamera, IconGauge, IconGear } from './Icons';
 import mark from '../../public/brand/everest-mountain-mark.webp';
 
-export function NoPhoto() {
+export function NoPhoto({ label = 'Fotos em breve' }: { label?: string }) {
   return (
     <div className="no-photo">
       <Image src={mark} alt="" sizes="140px" />
-      <span>Fotos em breve</span>
+      <span>{label}</span>
     </div>
   );
 }
@@ -23,13 +24,14 @@ export function VehicleCard({ v, priority = false, headingLevel = 3 }: { v: Vehi
       <Link href={href} className="vehicle-card-media" tabIndex={-1} aria-hidden="true">
         {v.badge ? <span className="vehicle-card-badge">{v.badge}</span> : null}
         {v.image ? (
-          <Image
+          <RemoteImage
             src={v.image}
             alt={`${v.name} ${v.version} ${v.yearLabel}`.trim()}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
             priority={priority}
             loading={priority ? undefined : 'lazy'}
+            fallback={<NoPhoto />}
           />
         ) : (
           <NoPhoto />

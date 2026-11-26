@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { RemoteImage } from './RemoteImage';
 import Link from 'next/link';
 import { socials } from '@/config/site';
 import { IconInstagram } from './Icons';
@@ -62,7 +63,11 @@ export function SocialSection({ vehicles }: { vehicles: Array<{ slug: string; im
           <div className="ig-tiles">
             {tiles.map((t, i) => (
               <Link key={i} href={t.href} aria-label={t.alt}>
-                <Image src={t.src} alt={t.alt} fill sizes="(max-width: 900px) 30vw, 170px" loading="lazy" />
+                {typeof t.src === 'string' ? (
+                  <RemoteImage src={t.src} alt={t.alt} fill sizes="(max-width: 900px) 30vw, 170px" loading="lazy" />
+                ) : (
+                  <Image src={t.src} alt={t.alt} fill sizes="(max-width: 900px) 30vw, 170px" loading="lazy" />
+                )}
               </Link>
             ))}
           </div>

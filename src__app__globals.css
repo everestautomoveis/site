@@ -2439,11 +2439,12 @@ a.adm-row:hover {
 
 /* Alternância dos destaques da hero */
 .hero-feature-media .hero-feature-slide {
-  opacity: 0;
-  transition: opacity 0.8s var(--ease), transform 0.6s var(--ease);
+  animation: hero-fade 0.8s var(--ease);
 }
-.hero-feature-media .hero-feature-slide.is-active {
-  opacity: 1;
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ---------- Redes sociais ---------- */

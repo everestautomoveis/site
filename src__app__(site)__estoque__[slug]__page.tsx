@@ -94,7 +94,7 @@ export default async function VehiclePage({ params }: { params: Params }) {
         />
         <div className="vdp-grid">
           <div className="vdp-gallery">
-            <Gallery images={v.images} alt={title} />
+            <Gallery images={v.images} thumbs={v.thumbs} alt={title} />
           </div>
           <div className="vdp-content">
 
